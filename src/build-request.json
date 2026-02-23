@@ -1,0 +1,491 @@
+{
+  "kind": "build_request",
+  "title": "Build SkillTrader MVP - Peer-to-Peer Skill Exchange Platform",
+  "projectName": "SkillTrader",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement user authentication supporting Internet Identity login with user profile creation including display name, bio, and profile photo upload capability",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Phone OTP / Email signup",
+          "Profile with photo & bio",
+          "Google Login Option"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "After first login, users are prompted to complete their profile",
+        "Profile includes display name, bio text field, and photo upload",
+        "Profile photo is stored and displayed throughout the application"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create skill portfolio management system where users can add, edit, and remove skills they offer and skills they want to learn, each with skill level designation (Beginner, Intermediate, Expert) and category classification (Tech, Design, Language, Music, Fitness, Business)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add 'Skills I Offer'",
+          "Add 'Skills I Want'",
+          "Skill levels (Beginner / Intermediate / Expert)",
+          "Tech, Design, Language, Music, Fitness, Business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add multiple skills to their 'Offer' list with skill level and category",
+        "Users can add multiple skills to their 'Want' list with desired skill level and category",
+        "Each skill entry can be edited or deleted",
+        "Skills are categorized into: Tech, Design, Language, Music, Fitness, Business",
+        "Skill levels are: Beginner, Intermediate, Expert"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build smart matching engine that identifies mutual skill matches between users and calculates compatibility percentage, with filtering capabilities by location preference, online/offline mode, skill category, and skill level",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Suggests mutual skill matches",
+          "Filters: Location, Online/Offline, Category",
+          "Match % indicator",
+          "Skill Match Percentage System Example: '82% Compatible'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Algorithm identifies users where User A offers what User B wants and vice versa",
+        "Match percentage is calculated based on skill compatibility and preferences",
+        "Results can be filtered by location preference, online/offline availability, skill category, and skill level",
+        "Match results include percentage displayed as integer (e.g., 82%)",
+        "Matching respects user-specified preferences and filters"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement in-app messaging system enabling secure conversations between matched users with message history persistence and session scheduling functionality to mark scheduled exchange sessions",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "In-App Chat",
+          "Secure messaging",
+          "Session scheduling",
+          "Schedule session button",
+          "Mark exchange completed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can send and receive messages with matched users",
+        "Message history is persisted and retrievable",
+        "Users can schedule skill exchange sessions within chat",
+        "Users can mark exchanges as completed",
+        "Chat interface displays active conversations list and selected conversation details"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create trust and rating system allowing users to rate completed exchanges with 5-star ratings and text reviews, calculating and displaying aggregate trust scores as badges on user profiles",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "5-star rating",
+          "Reviews",
+          "Trust score badge",
+          "Rating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can rate completed exchanges with 1-5 star rating",
+        "Users can write text reviews for completed exchanges",
+        "User profiles display aggregate trust score calculated from all ratings",
+        "Trust score is visualized as a badge or indicator",
+        "All reviews are visible on user profiles"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build landing page with sticky navigation header (Logo, Home, How It Works, Explore Skills, Login, Sign Up), hero section with headline 'Trade Skills. Learn Anything. Pay Nothing.' and subtext 'Exchange skills with verified learners across India.' with primary CTA 'Start Trading' and secondary CTA 'Explore Skills', hero illustration showing two people exchanging skills",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Header (Sticky Navbar)",
+          "Trade Skills. Learn Anything. Pay Nothing.",
+          "Exchange skills with verified learners across India.",
+          "Start Trading (Primary CTA)",
+          "Explore Skills (Secondary CTA)",
+          "Illustration showing two people exchanging skills"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sticky navigation header contains Logo, Home, How It Works, Explore Skills, Login, and highlighted Sign Up button",
+        "Hero section displays exact headline and subtext as specified",
+        "Two CTA buttons: primary 'Start Trading' and secondary 'Explore Skills'",
+        "Hero illustration depicts skill exchange concept",
+        "Navigation links route to appropriate sections/pages"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create 'How It Works' section on landing page displaying three steps with icons and explanations: Step 1 'Create Profile', Step 2 'List Skills (Offer & Want)', Step 3 'Match & Trade'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "How It Works (3-Step Section)",
+          "Step 1: Create Profile",
+          "Step 2: List Skills (Offer & Want)",
+          "Step 3: Match & Trade",
+          "Icons + Short Explanation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section displays three numbered steps with icons",
+        "Step 1 explains profile creation",
+        "Step 2 explains skill listing",
+        "Step 3 explains matching and trading",
+        "Each step has a visual icon and brief explanation"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement 'Popular Skill Categories' section on landing page as clickable card grid displaying six categories (Tech, Design, Language, Music, Fitness, Business) that navigate to the Explore Skills page filtered by selected category",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Popular Skill Categories",
+          "Grid layout (Cards)",
+          "Tech, Design, Language, Music, Fitness, Business",
+          "Each card clickable → Explore page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Six category cards displayed in grid layout",
+        "Categories: Tech, Design, Language, Music, Fitness, Business",
+        "Each card is clickable and navigates to Explore Skills page",
+        "Explore page loads pre-filtered by selected category"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create 'Why SkillTrader?' section on landing page with four feature boxes explaining: 'No Money Required', 'Verified Profiles', 'Smart Matching', 'Rating & Trust System'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Why SkillTrader?",
+          "4 Feature Boxes: No Money Required, Verified Profiles, Smart Matching, Rating & Trust System"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section displays four feature boxes",
+        "Feature 1: No Money Required",
+        "Feature 2: Verified Profiles",
+        "Feature 3: Smart Matching",
+        "Feature 4: Rating & Trust System",
+        "Each box includes title and brief description"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add social proof section to landing page displaying '500+ Active Traders' metric and 2-3 sample testimonials with user reviews",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Social Proof Section",
+          "500+ Active Traders",
+          "Testimonials (2–3 sample reviews)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section prominently displays '500+ Active Traders' statistic",
+        "2-3 sample testimonials are shown with reviewer details",
+        "Testimonials include user name and brief review text"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create final CTA banner section on landing page with heading 'Ready to Trade Your First Skill?' and primary CTA button 'Create Free Account'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Final CTA Section",
+          "Big Banner: Ready to Trade Your First Skill?",
+          "Button: Create Free Account"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Banner section displays heading 'Ready to Trade Your First Skill?'",
+        "Primary CTA button labeled 'Create Free Account'",
+        "Button navigates to sign up flow"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement footer on landing page containing links to About, Contact, Privacy Policy, Terms, and social media links",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Footer",
+          "About, Contact, Privacy Policy, Terms, Social Media Links"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer contains About, Contact, Privacy Policy, and Terms links",
+        "Social media icon links are included",
+        "Footer is consistent across all pages"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Build user dashboard page accessible after login with top bar containing skill search functionality, notifications icon, and profile menu, displaying three main sections: 'My Skills' (listing skills offered and wanted with '+ Add Skill' button), 'Suggested Matches' (cards showing profile photo, skills offered/wanted, match percentage, and 'Connect' button), and 'Active Trades' (list of ongoing exchanges with Chat and Schedule buttons)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Dashboard (After Login)",
+          "Search Skills, Notifications, Profile Icon",
+          "My Skills: Skills I Offer (Editable List), Skills I Want, Button: + Add Skill",
+          "Suggested Matches: Profile photo, Skill offered, Skill wanted, Match % indicator, Connect button",
+          "Active Trades: Ongoing exchanges, Chat button, Schedule button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard top bar includes search, notifications, and profile menu",
+        "My Skills section displays user's offered and wanted skills with add/edit capabilities",
+        "'+ Add Skill' button opens skill creation form",
+        "Suggested Matches section displays match cards with all specified details",
+        "Match percentage is prominently displayed on match cards",
+        "Connect button initiates connection with matched user",
+        "Active Trades section lists ongoing exchanges with chat and schedule actions"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create Explore Skills page with search bar at top and filter controls for Location, Online/Offline mode, Skill Category, and Skill Level, displaying user cards in grid layout showing profile picture, skill offered, rating, and 'Connect' button",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Explore Skills Page",
+          "Search bar at top",
+          "Filters: Location, Online/Offline, Skill Category, Skill Level",
+          "Grid of user cards: Profile pic, Skill offered, Rating, Connect button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search bar allows text search across skills",
+        "Filter controls for Location, Online/Offline, Skill Category, and Skill Level",
+        "Filters can be applied individually or in combination",
+        "User cards display in grid layout with profile picture, primary offered skill, rating, and Connect button",
+        "Connect button initiates connection with user",
+        "Results update dynamically based on search and filters"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Build user profile page with left column displaying profile picture, bio, trust score, and rating, and right column showing skills offered, skills wanted, user reviews, and 'Connect' button to initiate skill exchange",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User Profile Page",
+          "Left: Profile picture, Bio, Trust score, Rating",
+          "Right: Skills Offered, Skills Wanted, Reviews, Connect Button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Left column displays profile picture, bio text, trust score badge, and aggregate rating",
+        "Right column lists all skills offered with levels and categories",
+        "Right column lists all skills wanted with desired levels and categories",
+        "Reviews section displays all user reviews with ratings and text",
+        "Connect button allows initiating skill exchange request"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Create chat page with two-column layout: left column showing list of active conversations, right column showing selected chat window with message history, 'Schedule Session' button, and 'Mark Exchange Completed' button",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Chat Page",
+          "Two-column layout: Left: Active conversations",
+          "Right: Chat window, Schedule session button, Mark exchange completed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Left column lists all active conversations with last message preview",
+        "Clicking conversation loads full chat history in right column",
+        "Right column displays message history in chronological order",
+        "Message input allows sending new messages",
+        "'Schedule Session' button opens scheduling interface",
+        "'Mark Exchange Completed' button finalizes the exchange and prompts for rating"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Implement Premium subscription page displaying comparison table between Free and Premium plans, with Premium features including unlimited matches, priority listing, and verified badge, priced at ₹149/month with 'Upgrade Now' CTA button",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Premium Page",
+          "Comparison Table: Free vs Premium",
+          "CTA: Upgrade Now (₹149/month)",
+          "Premium Plan (₹149/month): Unlimited matches, Priority listing, Verified badge"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Comparison table clearly shows Free vs Premium feature differences",
+        "Premium features listed: Unlimited matches, Priority listing, Verified badge",
+        "Price displayed as ₹149/month",
+        "'Upgrade Now' CTA button initiates subscription flow",
+        "Free tier limitations are clearly indicated"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Ensure mobile-responsive design throughout the application with bottom navigation bar for mobile viewports containing Home, Explore, Matches, Chat, and Profile navigation items",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Mobile Version (Important)",
+          "Bottom navigation bar: Home, Explore, Matches, Chat, Profile",
+          "Mobile-first responsive design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages are fully responsive and mobile-optimized",
+        "On mobile viewports, bottom navigation bar is displayed",
+        "Bottom nav contains five items: Home, Explore, Matches, Chat, Profile",
+        "Bottom nav remains fixed and accessible on all pages",
+        "Touch targets are appropriately sized for mobile interaction"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Apply cohesive visual design with clean, minimal aesthetic using rounded cards, modern typography, and a professional color theme that conveys trust and education, ensuring consistent spacing and visual hierarchy throughout the application",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Design Style Recommendation",
+          "Color Theme: Blue + White (Trust & Education vibe)",
+          "Clean minimal UI",
+          "Rounded cards",
+          "Modern font (Inter / Poppins)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color theme applied across all pages conveying trust and education",
+        "UI elements use rounded corners and cards",
+        "Typography is modern and readable (Inter or Poppins style)",
+        "Minimal, clean design aesthetic without visual clutter",
+        "Consistent spacing and component styling throughout"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Render generated hero illustration and category icons as static assets from frontend/public/assets/generated",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero illustration is loaded from generated assets directory",
+        "Category icons are loaded from generated assets directory",
+        "Images display correctly with appropriate sizing and positioning"
+      ]
+    }
+  ],
+  "constraints": [
+    "Authentication must use Internet Identity only (no phone OTP, email signup, or Google login as specified in PRD)",
+    "Backend must be implemented in Motoko using single-actor architecture",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query",
+    "Real-time chat features (WebSockets) are not supported; use polling or periodic refresh for message updates",
+    "Location services and GPS features are not supported; use text-based location preferences instead",
+    "Do not implement payment processing for Premium subscriptions in MVP; subscription management can be tracked in backend state without actual payment integration"
+  ],
+  "nonGoals": [
+    "Mobile native app development (Flutter) - web-only for MVP",
+    "Node.js/MongoDB backend - using Motoko instead",
+    "AWS/Firebase cloud deployment - Internet Computer deployment only",
+    "External database integration",
+    "Real-time WebSocket chat implementation",
+    "SMS/phone OTP authentication",
+    "Google OAuth integration",
+    "Payment gateway integration for Premium subscriptions",
+    "GPS-based location matching",
+    "Email notification system",
+    "Certification issuance system",
+    "Campus partnership features",
+    "Featured skill promotion functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero illustration showing two people exchanging skills, warm and welcoming style with diverse characters (hero-exchange.dim_1200x600.png)",
+      "Profile step icon for How It Works section, simple line art style (icon-profile.dim_128x128.png)",
+      "Skills list step icon for How It Works section, simple line art style (icon-skills.dim_128x128.png)",
+      "Handshake/trade step icon for How It Works section, simple line art style (icon-trade.dim_128x128.png)",
+      "Tech category icon, modern minimalist style (category-tech.dim_96x96.png)",
+      "Design category icon, modern minimalist style (category-design.dim_96x96.png)",
+      "Language category icon, modern minimalist style (category-language.dim_96x96.png)",
+      "Music category icon, modern minimalist style (category-music.dim_96x96.png)",
+      "Fitness category icon, modern minimalist style (category-fitness.dim_96x96.png)",
+      "Business category icon, modern minimalist style (category-business.dim_96x96.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SkillTrader MVP - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication with profile creation flow including display name, bio, and profile photo upload",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "After first login, users are prompted to complete their profile",
+        "Profile includes display name, bio text field, and photo upload",
+        "Profile photo is stored and displayed throughout the application"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login button component using the authorization component's useInternetIdentity hook. Include login/logout toggle, loading states, and query cache clearing on logout. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal that prompts new users for display name, bio, and profile photo upload. Use ExternalBlob.fromBytes() from blob-storage component for photo uploads with progress tracking. Show modal only when isAuthenticated && !profileLoading && isFetched && userProfile === null. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create hook for fetching current user profile using getCallerUserProfile backend method. Implement proper loading state handling to prevent profile setup modal flash by checking both actor availability and query state. Return custom state with isLoading: actorFetching || query.isLoading and isFetched: !!actor && query.isFetched. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create mutation hook for saving user profile using saveCallerUserProfile backend method. Handle profile photo upload using ExternalBlob and store the blob identifier. Invalidate currentUserProfile query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add authentication state checking using useInternetIdentity hook. Show ProfileSetupModal for new users after login. Route authenticated users to Dashboard and unauthenticated users to Landing page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create skill portfolio management UI where users can add, edit, and remove skills with level and category selection",
+      "acceptanceCriteria": [
+        "Users can add multiple skills to their 'Offer' list with skill level and category",
+        "Users can add multiple skills to their 'Want' list with desired skill level and category",
+        "Each skill entry can be edited or deleted",
+        "Skills are categorized into: Tech, Design, Language, Music, Fitness, Business",
+        "Skill levels are: Beginner, Intermediate, Expert"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/skills/SkillForm.tsx",
+          "operation": "create",
+          "description": "Create form component for adding/editing skills with name input, level select (Beginner, Intermediate, Expert), and category select (Tech, Design, Language, Music, Fitness, Business). Use shadcn/ui Select and Input components."
+        },
+        {
+          "path": "frontend/src/components/skills/SkillCard.tsx",
+          "operation": "create",
+          "description": "Create skill card component displaying skill name, level badge, category badge with edit and delete action buttons. Use rounded card styling per design requirements."
+        },
+        {
+          "path": "frontend/src/components/skills/SkillsList.tsx",
+          "operation": "create",
+          "description": "Create skills list component displaying offered and wanted skills in separate sections with '+ Add Skill' buttons. Show empty states when no skills exist."
+        },
+        {
+          "path": "frontend/src/hooks/useAddSkillOffered.ts",
+          "operation": "create",
+          "description": "Create mutation hook for adding offered skills using addSkillOffered backend method. Invalidate offered skills query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useAddSkillRequested.ts",
+          "operation": "create",
+          "description": "Create mutation hook for adding requested skills using addSkillRequested backend method. Invalidate requested skills query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetOfferedSkills.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching user's offered skills using getOfferedSkills backend method."
+        },
+        {
+          "path": "frontend/src/hooks/useGetRequestedSkills.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching user's requested skills using getRequestedSkills backend method."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement messaging UI enabling conversations between matched users with message history and session scheduling",
+      "acceptanceCriteria": [
+        "Users can send and receive messages with matched users",
+        "Message history is persisted and retrievable",
+        "Users can schedule skill exchange sessions within chat",
+        "Users can mark exchanges as completed",
+        "Chat interface displays active conversations list and selected conversation details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/chat/ConversationList.tsx",
+          "operation": "create",
+          "description": "Create conversation list component displaying active chats with user profile photos, names, and last message previews. Implement click handler to select conversation."
+        },
+        {
+          "path": "frontend/src/components/chat/ChatWindow.tsx",
+          "operation": "create",
+          "description": "Create chat window component displaying message history in chronological order with message input field. Include 'Schedule Session' and 'Mark Exchange Completed' action buttons. Use polling for message updates since real-time WebSockets are not supported."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Create message bubble component with sender-based styling (own messages right-aligned, others left-aligned). Display timestamp and sender name."
+        },
+        {
+          "path": "frontend/src/hooks/useSendMessage.ts",
+          "operation": "create",
+          "description": "Create mutation hook for sending messages using sendMessage backend method. Invalidate messages query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetMessages.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching messages using getMessages backend method. Implement polling with refetchInterval to simulate real-time updates."
+        },
+        {
+          "path": "frontend/src/hooks/useGetConversation.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching conversation with specific user using getConversation backend method. Accept user Principal as parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create trust and rating UI allowing users to rate completed exchanges with star ratings and text reviews",
+      "acceptanceCriteria": [
+        "Users can rate completed exchanges with 1-5 star rating",
+        "Users can write text reviews for completed exchanges",
+        "User profiles display aggregate trust score calculated from all ratings",
+        "Trust score is visualized as a badge or indicator",
+        "All reviews are visible on user profiles"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/rating/RatingModal.tsx",
+          "operation": "create",
+          "description": "Create rating modal triggered after marking exchange as completed. Include 5-star rating selector and text review input. Use shadcn/ui Dialog component."
+        },
+        {
+          "path": "frontend/src/components/rating/StarRating.tsx",
+          "operation": "create",
+          "description": "Create interactive star rating component allowing selection of 1-5 stars. Support both input and display modes."
+        },
+        {
+          "path": "frontend/src/components/rating/ReviewCard.tsx",
+          "operation": "create",
+          "description": "Create review card component displaying reviewer name, star rating, review text, and timestamp. Use rounded card styling."
+        },
+        {
+          "path": "frontend/src/components/rating/TrustScoreBadge.tsx",
+          "operation": "create",
+          "description": "Create trust score badge component displaying aggregate score with visual indicator. Use color coding to convey trust level (green for high, yellow for medium)."
+        },
+        {
+          "path": "frontend/src/hooks/useAddReview.ts",
+          "operation": "create",
+          "description": "Create mutation hook for adding reviews using addReview backend method. Accept reviewee Principal, rating, and comment. Invalidate reviews and trust score queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetReviews.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching reviews using getReviews backend method. Accept user Principal as parameter."
+        },
+        {
+          "path": "frontend/src/hooks/useGetTrustScore.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching trust score using getTrustScore backend method."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build landing page with sticky navigation, hero section with CTAs, and hero illustration from generated assets",
+      "acceptanceCriteria": [
+        "Sticky navigation header contains Logo, Home, How It Works, Explore Skills, Login, and highlighted Sign Up button",
+        "Hero section displays exact headline and subtext as specified",
+        "Two CTA buttons: primary 'Start Trading' and secondary 'Explore Skills'",
+        "Hero illustration depicts skill exchange concept",
+        "Navigation links route to appropriate sections/pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page with sticky navigation header, hero section, and all required landing sections. Import and compose Header, Hero, HowItWorks, PopularCategories, WhySkillTrader, SocialProof, FinalCTA, and Footer components."
+        },
+        {
+          "path": "frontend/src/components/landing/Header.tsx",
+          "operation": "create",
+          "description": "Create sticky navigation header with Logo, Home, How It Works, Explore Skills navigation links, Login button, and highlighted Sign Up button. Use fixed positioning and z-index for sticky behavior."
+        },
+        {
+          "path": "frontend/src/components/landing/Hero.tsx",
+          "operation": "create",
+          "description": "Create hero section with headline 'Trade Skills. Learn Anything. Pay Nothing.', subtext 'Exchange skills with verified learners across India.', primary CTA 'Start Trading', secondary CTA 'Explore Skills', and hero illustration. Load illustration from frontend/public/assets/generated/hero-exchange.dim_1200x600.png using <img> tag with appropriate sizing and positioning."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create 'How It Works' section displaying three steps with icons from generated assets and explanations",
+      "acceptanceCriteria": [
+        "Section displays three numbered steps with icons",
+        "Step 1 explains profile creation",
+        "Step 2 explains skill listing",
+        "Step 3 explains matching and trading",
+        "Each step has a visual icon and brief explanation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/HowItWorks.tsx",
+          "operation": "create",
+          "description": "Create How It Works section displaying three steps in horizontal layout. Step 1: 'Create Profile' with frontend/public/assets/generated/icon-profile.dim_128x128.png. Step 2: 'List Skills (Offer & Want)' with frontend/public/assets/generated/icon-skills.dim_128x128.png. Step 3: 'Match & Trade' with frontend/public/assets/generated/icon-trade.dim_128x128.png. Each step includes numbered indicator, icon, title, and brief explanation text."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement 'Popular Skill Categories' section as clickable card grid with category icons from generated assets",
+      "acceptanceCriteria": [
+        "Six category cards displayed in grid layout",
+        "Categories: Tech, Design, Language, Music, Fitness, Business",
+        "Each card is clickable and navigates to Explore Skills page",
+        "Explore page loads pre-filtered by selected category"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/PopularCategories.tsx",
+          "operation": "create",
+          "description": "Create Popular Skill Categories section with 6 category cards in grid layout. Each card shows category name, icon, and links to Explore Skills page with category filter. Icons: Tech (frontend/public/assets/generated/category-tech.dim_96x96.png), Design (frontend/public/assets/generated/category-design.dim_96x96.png), Language (frontend/public/assets/generated/category-language.dim_96x96.png), Music (frontend/public/assets/generated/category-music.dim_96x96.png), Fitness (frontend/public/assets/generated/category-fitness.dim_96x96.png), Business (frontend/public/assets/generated/category-business.dim_96x96.png). Use rounded card styling with hover effects."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create 'Why SkillTrader?' section with four feature boxes",
+      "acceptanceCriteria": [
+        "Section displays four feature boxes",
+        "Feature 1: No Money Required",
+        "Feature 2: Verified Profiles",
+        "Feature 3: Smart Matching",
+        "Feature 4: Rating & Trust System",
+        "Each box includes title and brief description"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/WhySkillTrader.tsx",
+          "operation": "create",
+          "description": "Create Why SkillTrader section displaying four feature boxes in grid layout. Feature 1: 'No Money Required' - explain barter system. Feature 2: 'Verified Profiles' - explain profile verification. Feature 3: 'Smart Matching' - explain matching algorithm. Feature 4: 'Rating & Trust System' - explain trust scores. Each box includes icon, title, and description text. Use rounded card styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add social proof section displaying active traders metric and sample testimonials",
+      "acceptanceCriteria": [
+        "Section prominently displays '500+ Active Traders' statistic",
+        "2-3 sample testimonials are shown with reviewer details",
+        "Testimonials include user name and brief review text"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/SocialProof.tsx",
+          "operation": "create",
+          "description": "Create social proof section with '500+ Active Traders' metric prominently displayed at top. Include 2-3 sample testimonials below with reviewer name, review text, and optional avatar. Use rounded card styling for testimonials."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create final CTA banner section with 'Ready to Trade Your First Skill?' heading and 'Create Free Account' button",
+      "acceptanceCriteria": [
+        "Banner section displays heading 'Ready to Trade Your First Skill?'",
+        "Primary CTA button labeled 'Create Free Account'",
+        "Button navigates to sign up flow"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/FinalCTA.tsx",
+          "operation": "create",
+          "description": "Create final CTA banner section with heading 'Ready to Trade Your First Skill?' and prominent 'Create Free Account' button. Use contrasting background color and center alignment. Button triggers authentication flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement footer containing About, Contact, Privacy Policy, Terms, and social media links",
+      "acceptanceCriteria": [
+        "Footer contains About, Contact, Privacy Policy, and Terms links",
+        "Social media icon links are included",
+        "Footer is consistent across all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/Footer.tsx",
+          "operation": "create",
+          "description": "Create footer component with About, Contact, Privacy Policy, and Terms links. Include social media icon links (placeholder icons). Use multi-column layout with SkillTrader branding. Make reusable across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build user dashboard with top bar, My Skills section, Suggested Matches section, and Active Trades section",
+      "acceptanceCriteria": [
+        "Dashboard top bar includes search, notifications, and profile menu",
+        "My Skills section displays user's offered and wanted skills with add/edit capabilities",
+        "'+ Add Skill' button opens skill creation form",
+        "Suggested Matches section displays match cards with all specified details",
+        "Match percentage is prominently displayed on match cards",
+        "Connect button initiates connection with matched user",
+        "Active Trades section lists ongoing exchanges with chat and schedule actions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create dashboard page composing DashboardTopBar, MySkillsSection, SuggestedMatchesSection, and ActiveTradesSection components. Ensure user is authenticated using useInternetIdentity. Apply consistent spacing and layout."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DashboardTopBar.tsx",
+          "operation": "create",
+          "description": "Create top bar component with skill search input, notifications icon with badge, and profile menu dropdown. Profile menu includes user name, settings link, and logout option."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MySkillsSection.tsx",
+          "operation": "create",
+          "description": "Create My Skills section displaying offered and wanted skills using SkillsList component. Include '+ Add Skill' buttons that open SkillForm modal for each category."
+        },
+        {
+          "path": "frontend/src/components/dashboard/SuggestedMatchesSection.tsx",
+          "operation": "create",
+          "description": "Create Suggested Matches section displaying match cards in grid layout. Each card shows profile photo, skills offered, skills wanted, match percentage prominently, and 'Connect' button. Load matches using backend methods."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MatchCard.tsx",
+          "operation": "create",
+          "description": "Create match card component displaying user profile photo (using ExternalBlob.getDirectURL() for profile photos), name, skills offered/wanted, match percentage as large number with '%' symbol, and 'Connect' button. Use rounded card styling. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/ActiveTradesSection.tsx",
+          "operation": "create",
+          "description": "Create Active Trades section listing ongoing exchanges. Each row shows partner name, exchanged skills, and action buttons: 'Chat' (navigates to chat page with conversation selected) and 'Schedule' (opens scheduling interface)."
+        },
+        {
+          "path": "frontend/src/hooks/useGetActiveTrades.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching active trades using getActiveTrades backend method."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Create Explore Skills page with search bar, filter controls, and user cards in grid layout",
+      "acceptanceCriteria": [
+        "Search bar allows text search across skills",
+        "Filter controls for Location, Online/Offline, Skill Category, and Skill Level",
+        "Filters can be applied individually or in combination",
+        "User cards display in grid layout with profile picture, primary offered skill, rating, and Connect button",
+        "Connect button initiates connection with user",
+        "Results update dynamically based on search and filters"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ExploreSkillsPage.tsx",
+          "operation": "create",
+          "description": "Create Explore Skills page with search bar at top, filter controls row, and user cards grid. Support URL query parameters for pre-filtering by category from landing page. Apply filters using multiple backend methods: searchSkillsByName, exploreSkills, filterByLocationAndModality."
+        },
+        {
+          "path": "frontend/src/components/explore/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create search bar component with text input and search icon. Implement debounced search triggering results update."
+        },
+        {
+          "path": "frontend/src/components/explore/FilterControls.tsx",
+          "operation": "create",
+          "description": "Create filter controls component with dropdowns for Location (text input), Online/Offline toggle, Skill Category select, and Skill Level select. Use shadcn/ui Select components. Apply filters to parent page state."
+        },
+        {
+          "path": "frontend/src/components/explore/UserCard.tsx",
+          "operation": "create",
+          "description": "Create user card component displaying profile picture (using ExternalBlob.getDirectURL()), user name, primary offered skill with level badge, aggregate rating with stars, and 'Connect' button. Link to user profile page on card click. Use rounded card styling. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSearchSkillsByName.ts",
+          "operation": "create",
+          "description": "Create query hook for searching skills by name using searchSkillsByName backend method. Accept search term as parameter."
+        },
+        {
+          "path": "frontend/src/hooks/useExploreSkills.ts",
+          "operation": "create",
+          "description": "Create query hook for exploring skills by category and level using exploreSkills backend method. Accept category and level as parameters."
+        },
+        {
+          "path": "frontend/src/hooks/useFilterByLocationAndModality.ts",
+          "operation": "create",
+          "description": "Create query hook for filtering by location and online/offline mode using filterByLocationAndModality backend method. Accept location and isOnline as parameters."
+        },
+        {
+          "path": "frontend/src/hooks/useRecordConnection.ts",
+          "operation": "create",
+          "description": "Create mutation hook for recording connection between users using recordConnection backend method. Accept target user Principal as parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Build user profile page with two-column layout showing profile info, skills, reviews, and Connect button",
+      "acceptanceCriteria": [
+        "Left column displays profile picture, bio text, trust score badge, and aggregate rating",
+        "Right column lists all skills offered with levels and categories",
+        "Right column lists all skills wanted with desired levels and categories",
+        "Reviews section displays all user reviews with ratings and text",
+        "Connect button allows initiating skill exchange request"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/UserProfilePage.tsx",
+          "operation": "create",
+          "description": "Create user profile page with two-column layout. Left column: profile picture (using ExternalBlob.getDirectURL()), bio, TrustScoreBadge, and aggregate rating. Right column: offered skills list, wanted skills list, reviews section with ReviewCard components, and 'Connect' button. Accept user Principal from route parameter. Load profile using getUserProfile backend method. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetUserProfile.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching user profile using getUserProfile backend method. Accept user Principal as parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Create chat page with two-column layout: conversation list and chat window with session actions",
+      "acceptanceCriteria": [
+        "Left column lists all active conversations with last message preview",
+        "Clicking conversation loads full chat history in right column",
+        "Right column displays message history in chronological order",
+        "Message input allows sending new messages",
+        "'Schedule Session' button opens scheduling interface",
+        "'Mark Exchange Completed' button finalizes the exchange and prompts for rating"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ChatPage.tsx",
+          "operation": "create",
+          "description": "Create chat page with two-column layout. Left: ConversationList showing active chats. Right: ChatWindow with selected conversation. Manage selected conversation state. Support URL parameter for pre-selecting conversation from other pages."
+        },
+        {
+          "path": "frontend/src/components/chat/ScheduleSessionButton.tsx",
+          "operation": "create",
+          "description": "Create Schedule Session button component that opens scheduling modal/dialog. Use shadcn/ui Dialog component. Include date/time picker and session details form."
+        },
+        {
+          "path": "frontend/src/components/chat/MarkCompletedButton.tsx",
+          "operation": "create",
+          "description": "Create Mark Exchange Completed button component that triggers RatingModal to collect rating and review before finalizing exchange."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement Premium subscription page with comparison table and upgrade CTA",
+      "acceptanceCriteria": [
+        "Comparison table clearly shows Free vs Premium feature differences",
+        "Premium features listed: Unlimited matches, Priority listing, Verified badge",
+        "Price displayed as ₹149/month",
+        "'Upgrade Now' CTA button initiates subscription flow",
+        "Free tier limitations are clearly indicated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PremiumPage.tsx",
+          "operation": "create",
+          "description": "Create Premium page with comparison table showing Free vs Premium features. Premium features: Unlimited matches, Priority listing, Verified badge. Display price as ₹149/month. Include prominent 'Upgrade Now' button that calls upgradeToPremium backend method. Show current subscription status if user is already premium."
+        },
+        {
+          "path": "frontend/src/hooks/useUpgradeToPremium.ts",
+          "operation": "create",
+          "description": "Create mutation hook for upgrading to premium using upgradeToPremium backend method. Invalidate user profile query on success to reflect premium status."
+        },
+        {
+          "path": "frontend/src/hooks/useIsPremium.ts",
+          "operation": "create",
+          "description": "Create query hook for checking premium status using isPremium backend method."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Ensure mobile-responsive design with bottom navigation bar for mobile viewports",
+      "acceptanceCriteria": [
+        "All pages are fully responsive and mobile-optimized",
+        "On mobile viewports, bottom navigation bar is displayed",
+        "Bottom nav contains five items: Home, Explore, Matches, Chat, Profile",
+        "Bottom nav remains fixed and accessible on all pages",
+        "Touch targets are appropriately sized for mobile interaction"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/navigation/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create bottom navigation bar component with five items: Home (Dashboard), Explore, Matches (Suggested Matches), Chat, Profile. Use fixed positioning at bottom of viewport. Show only on mobile viewports using Tailwind responsive classes (hidden md:hidden). Each item includes icon and label. Highlight active route."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create app layout wrapper component that includes BottomNav for authenticated users on mobile. Adjust main content padding to account for bottom nav height on mobile."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add mobile-responsive utility classes and ensure base styles work across all viewport sizes. Add touch-target sizing utilities for mobile buttons (min 44px height). Verify responsive breakpoints align with Tailwind defaults."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Apply cohesive visual design with clean minimal aesthetic using blue/white color theme, rounded cards, and modern typography",
+      "acceptanceCriteria": [
+        "Consistent color theme applied across all pages conveying trust and education",
+        "UI elements use rounded corners and cards",
+        "Typography is modern and readable (Inter or Poppins style)",
+        "Minimal, clean design aesthetic without visual clutter",
+        "Consistent spacing and component styling throughout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS variables for blue/white color theme conveying trust and education. Primary blue (#3B82F6 or similar), white backgrounds, gray text colors. Set base typography using Inter or Poppins font family. Define consistent spacing scale (4px base). Add utility classes for rounded cards with shadows."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors (primary blue, secondary colors), border radius values for rounded cards, and Inter/Poppins font family. Ensure consistent spacing scale and design tokens."
+        },
+        {
+          "path": "frontend/src/components/ui/Card.tsx",
+          "operation": "create",
+          "description": "Create reusable Card component wrapper with consistent rounded corners, shadow, padding, and background. Use as base for all card-based UI elements throughout app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Render generated hero illustration and category icons as static assets from frontend/public/assets/generated",
+      "acceptanceCriteria": [
+        "Hero illustration is loaded from generated assets directory",
+        "Category icons are loaded from generated assets directory",
+        "Images display correctly with appropriate sizing and positioning"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/Hero.tsx",
+          "operation": "modify",
+          "description": "Ensure hero illustration is loaded from frontend/public/assets/generated/hero-exchange.dim_1200x600.png using <img> tag with src='/assets/generated/hero-exchange.dim_1200x600.png'. Apply appropriate width/height constraints and responsive sizing."
+        },
+        {
+          "path": "frontend/src/components/landing/HowItWorks.tsx",
+          "operation": "modify",
+          "description": "Ensure step icons are loaded from generated assets: icon-profile.dim_128x128.png, icon-skills.dim_128x128.png, icon-trade.dim_128x128.png. Use src='/assets/generated/{filename}' format."
+        },
+        {
+          "path": "frontend/src/components/landing/PopularCategories.tsx",
+          "operation": "modify",
+          "description": "Ensure category icons are loaded from generated assets: category-tech.dim_96x96.png, category-design.dim_96x96.png, category-language.dim_96x96.png, category-music.dim_96x96.png, category-fitness.dim_96x96.png, category-business.dim_96x96.png. Use src='/assets/generated/{filename}' format for each category card."
+        }
+      ]
+    }
+  ]
+}

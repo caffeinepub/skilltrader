@@ -1,0 +1,361 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-user-authentication-supporting-internet-identity-login-with-user-profile-creation-including-display-name-bio-and-profile-photo-upload-capability",
+      "featureTitle": "Implement user authentication supporting Internet Identity login with user profile creation including display name, bio, and profile photo upload capability",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-skill-portfolio-management-system-where-users-can-add-edit-and-remove-skills-they-offer-and-skills-they-want-to-learn-each-with-skill-level-designation-beginner-intermediate-expert-and-category-classification-tech-design-language-music-fitness-business",
+      "featureTitle": "Create skill portfolio management system where users can add, edit, and remove skills they offer and skills they want to learn, each with skill level designation (Beginner, Intermediate, Expert) and category classification (Tech, Design, Language, Music, Fitness, Business)",
+      "files": [
+        "frontend/src/components/skills/SkillCard.tsx",
+        "frontend/src/components/skills/SkillForm.tsx",
+        "frontend/src/components/skills/SkillsList.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-landing-page-with-sticky-navigation-header-logo-home-how-it-works-explore-skills-login-sign-up-hero-section-with-headline-trade-skills-learn-anything-pay-nothing-and-subtext-exchange-skills-with-verified-learners-across-india-with-primary-cta-start-trading-and-secondary-cta-explore-skills-hero-illustration-showing-two-people-exchanging-skills",
+      "featureTitle": "Build landing page with sticky navigation header (Logo, Home, How It Works, Explore Skills, Login, Sign Up), hero section with headline 'Trade Skills. Learn Anything. Pay Nothing.' and subtext 'Exchange skills with verified learners across India.' with primary CTA 'Start Trading' and secondary CTA 'Explore Skills', hero illustration showing two people exchanging skills",
+      "files": [
+        "frontend/src/components/landing/Header.tsx",
+        "frontend/src/components/landing/Hero.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-how-it-works-section-on-landing-page-displaying-three-steps-with-icons-and-explanations-step-1-create-profile-step-2-list-skills-offer-want-step-3-match-trade",
+      "featureTitle": "Create 'How It Works' section on landing page displaying three steps with icons and explanations: Step 1 'Create Profile', Step 2 'List Skills (Offer & Want)', Step 3 'Match & Trade'",
+      "files": [
+        "frontend/src/components/landing/HowItWorks.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-popular-skill-categories-section-on-landing-page-as-clickable-card-grid-displaying-six-categories-tech-design-language-music-fitness-business-that-navigate-to-the-explore-skills-page-filtered-by-selected-category",
+      "featureTitle": "Implement 'Popular Skill Categories' section on landing page as clickable card grid displaying six categories (Tech, Design, Language, Music, Fitness, Business) that navigate to the Explore Skills page filtered by selected category",
+      "files": [
+        "frontend/src/components/landing/PopularCategories.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-why-skilltrader-section-on-landing-page-with-four-feature-boxes-explaining-no-money-required-verified-profiles-smart-matching-rating-trust-system",
+      "featureTitle": "Create 'Why SkillTrader?' section on landing page with four feature boxes explaining: 'No Money Required', 'Verified Profiles', 'Smart Matching', 'Rating & Trust System'",
+      "files": [
+        "frontend/src/components/landing/WhySkillTrader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-social-proof-section-to-landing-page-displaying-500-active-traders-metric-and-2-3-sample-testimonials-with-user-reviews",
+      "featureTitle": "Add social proof section to landing page displaying '500+ Active Traders' metric and 2-3 sample testimonials with user reviews",
+      "files": [
+        "frontend/src/components/landing/SocialProof.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-final-cta-banner-section-on-landing-page-with-heading-ready-to-trade-your-first-skill-and-primary-cta-button-create-free-account",
+      "featureTitle": "Create final CTA banner section on landing page with heading 'Ready to Trade Your First Skill?' and primary CTA button 'Create Free Account'",
+      "files": [
+        "frontend/src/components/landing/FinalCTA.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-footer-on-landing-page-containing-links-to-about-contact-privacy-policy-terms-and-social-media-links",
+      "featureTitle": "Implement footer on landing page containing links to About, Contact, Privacy Policy, Terms, and social media links",
+      "files": [
+        "frontend/src/components/landing/Footer.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-user-dashboard-page-accessible-after-login-with-top-bar-containing-skill-search-functionality-notifications-icon-and-profile-menu-displaying-three-main-sections-my-skills-listing-skills-offered-and-wanted-with-add-skill-button-suggested-matches-cards-showing-profile-photo-skills-offered-wanted-match-percentage-and-connect-button-and-active-trades-list-of-ongoing-exchanges-with-chat-and-schedule-buttons",
+      "featureTitle": "Build user dashboard page accessible after login with top bar containing skill search functionality, notifications icon, and profile menu, displaying three main sections: 'My Skills' (listing skills offered and wanted with '+ Add Skill' button), 'Suggested Matches' (cards showing profile photo, skills offered/wanted, match percentage, and 'Connect' button), and 'Active Trades' (list of ongoing exchanges with Chat and Schedule buttons)",
+      "files": [
+        "frontend/src/components/dashboard/ActiveTradesSection.tsx",
+        "frontend/src/components/dashboard/DashboardTopBar.tsx",
+        "frontend/src/components/dashboard/MySkillsSection.tsx",
+        "frontend/src/components/dashboard/SuggestedMatchesSection.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-explore-skills-page-with-search-bar-at-top-and-filter-controls-for-location-online-offline-mode-skill-category-and-skill-level-displaying-user-cards-in-grid-layout-showing-profile-picture-skill-offered-rating-and-connect-button",
+      "featureTitle": "Create Explore Skills page with search bar at top and filter controls for Location, Online/Offline mode, Skill Category, and Skill Level, displaying user cards in grid layout showing profile picture, skill offered, rating, and 'Connect' button",
+      "files": [
+        "frontend/src/components/explore/FilterControls.tsx",
+        "frontend/src/components/explore/SearchBar.tsx",
+        "frontend/src/pages/ExploreSkillsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-user-profile-page-with-left-column-displaying-profile-picture-bio-trust-score-and-rating-and-right-column-showing-skills-offered-skills-wanted-user-reviews-and-connect-button-to-initiate-skill-exchange",
+      "featureTitle": "Build user profile page with left column displaying profile picture, bio, trust score, and rating, and right column showing skills offered, skills wanted, user reviews, and 'Connect' button to initiate skill exchange",
+      "files": [
+        "frontend/src/pages/UserProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-chat-page-with-two-column-layout-left-column-showing-list-of-active-conversations-right-column-showing-selected-chat-window-with-message-history-schedule-session-button-and-mark-exchange-completed-button",
+      "featureTitle": "Create chat page with two-column layout: left column showing list of active conversations, right column showing selected chat window with message history, 'Schedule Session' button, and 'Mark Exchange Completed' button",
+      "files": [
+        "frontend/src/pages/ChatPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-premium-subscription-page-displaying-comparison-table-between-free-and-premium-plans-with-premium-features-including-unlimited-matches-priority-listing-and-verified-badge-priced-at-149-month-with-upgrade-now-cta-button",
+      "featureTitle": "Implement Premium subscription page displaying comparison table between Free and Premium plans, with Premium features including unlimited matches, priority listing, and verified badge, priced at ₹149/month with 'Upgrade Now' CTA button",
+      "files": [
+        "frontend/src/pages/PremiumPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-mobile-responsive-design-throughout-the-application-with-bottom-navigation-bar-for-mobile-viewports-containing-home-explore-matches-chat-and-profile-navigation-items",
+      "featureTitle": "Ensure mobile-responsive design throughout the application with bottom navigation bar for mobile viewports containing Home, Explore, Matches, Chat, and Profile navigation items",
+      "files": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/navigation/BottomNav.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-cohesive-visual-design-with-clean-minimal-aesthetic-using-rounded-cards-modern-typography-and-a-professional-color-theme-that-conveys-trust-and-education-ensuring-consistent-spacing-and-visual-hierarchy-throughout-the-application",
+      "featureTitle": "Apply cohesive visual design with clean, minimal aesthetic using rounded cards, modern typography, and a professional color theme that conveys trust and education, ensuring consistent spacing and visual hierarchy throughout the application",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-hero-illustration-and-category-icons-as-static-assets-from-frontend-public-assets-generated",
+      "featureTitle": "Render generated hero illustration and category icons as static assets from frontend/public/assets/generated",
+      "files": [
+        "frontend/src/components/landing/Hero.tsx",
+        "frontend/src/components/landing/HowItWorks.tsx",
+        "frontend/src/components/landing/PopularCategories.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
